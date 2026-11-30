@@ -1,0 +1,79 @@
+{
+  "info": {
+    "name": "Laravel Articles API",
+    "description": "Run the requests in order (1 to 5). Request 2 saves the new article id in the {{article_id}} variable, which requests 3, 4 and 5 use.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8000" },
+    { "key": "article_id", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "1. Get all articles",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": "{{base_url}}/api/articles"
+      }
+    },
+    {
+      "name": "2. Create article",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set('article_id', pm.response.json().id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"title\": \"Lorem\",\n    \"body\": \"Ipsum\"\n}"
+        },
+        "url": "{{base_url}}/api/articles"
+      }
+    },
+    {
+      "name": "3. Get one article",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": "{{base_url}}/api/articles/{{article_id}}"
+      }
+    },
+    {
+      "name": "4. Update article",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"title\": \"Updated title\",\n    \"body\": \"Updated body\"\n}"
+        },
+        "url": "{{base_url}}/api/articles/{{article_id}}"
+      }
+    },
+    {
+      "name": "5. Delete article",
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": "{{base_url}}/api/articles/{{article_id}}"
+      }
+    }
+  ]
+}
