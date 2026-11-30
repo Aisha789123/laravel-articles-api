@@ -90,3 +90,9 @@ DB_PASSWORD=
 ```
 
 Then run `php artisan migrate:fresh --seed`.
+
+## AI assistance
+
+This project was developed with the help of Claude Code (Anthropic), an AI coding assistant. It was used to scaffold the project, write the model, migration, seeders, controller, routes, feature tests, Postman collection and this README, following the course's Laravel Article API tutorial. All code was reviewed, run and tested by the author.
+
+`DEVELOPMENT.md` contains the Laravel development guidelines that came with the Laravel 13 starter project (originally named `CLAUDE.md`).
